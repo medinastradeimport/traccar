@@ -9,7 +9,7 @@
     <entry key='database.user'>sa</entry>
     <entry key='database.password' />
 
-    <entry key='server.buffering.threshold'>0L</entry>
+    <entry key='server.buffering.threshold'>0</entry>
 
     <entry key='processing.copyAttributes.enable'>true</entry>
     <entry key='processing.copyAttributes'>battery,batteryLevel,ignition,charge,blocked,power</entry>

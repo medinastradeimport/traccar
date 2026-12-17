@@ -22,7 +22,6 @@ COPY --from=backend /app/target/tracker-server.jar /opt/traccar/
 COPY --from=backend /app/target/lib /opt/traccar/lib
 COPY --from=backend /app/schema /opt/traccar/schema
 COPY --from=backend /app/templates /opt/traccar/templates
-COPY --from=backend /app/setup/default.xml /opt/traccar/conf/default.xml
 COPY --from=backend /app/setup/traccar.xml /opt/traccar/conf/traccar.xml
 
 COPY --from=web /app/build /opt/traccar/web

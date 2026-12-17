@@ -1,7 +1,7 @@
 FROM node:22-alpine AS web
 WORKDIR /app
 COPY traccar-web/package*.json ./
-RUN npm ci
+RUN npm install
 COPY traccar-web/ ./
 RUN npm run build
 
@@ -25,7 +25,7 @@ COPY --from=backend /app/templates /opt/traccar/templates
 COPY --from=backend /app/setup/default.xml /opt/traccar/conf/default.xml
 COPY --from=backend /app/setup/traccar.xml /opt/traccar/conf/traccar.xml
 
-COPY --from=web /app/build /opt/traccar/modern
+COPY --from=web /app/build /opt/traccar/web
 
 ENTRYPOINT ["/opt/traccar/jre/bin/java", "-XX:+ExitOnOutOfMemoryError"]
 CMD ["-jar", "tracker-server.jar", "conf/traccar.xml"]

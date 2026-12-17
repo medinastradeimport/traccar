@@ -1,0 +1,38 @@
+services:
+  traccar:
+    build: .
+    depends_on:
+      postgresql:
+        condition: service_healthy
+    restart: unless-stopped
+    env_file: .env
+    ports:
+      - "5023:5023"
+      - "5023:5023/udp"
+    healthcheck:
+      # test: [CMD-SHELL, "nc -z 127.0.0.1 8082 || exit 1"]
+      test: ["CMD", "wget", "-q", "--spider", "http://localhost:8082/api/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 15s
+    volumes: [logs:/opt/traccar/logs]
+
+  postgresql:
+    image: timescale/timescaledb:latest-pg18
+    restart: unless-stopped
+    environment:
+      TIMESCALEDB_TELEMETRY: ${TIMESCALEDB_TELEMETRY}
+      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    healthcheck:
+      test: [CMD-SHELL, "pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+    volumes: [postgresql:/var/lib/postgresql]
+
+volumes:
+  postgresql:
+  logs:
